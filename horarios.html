@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horarios | Ramal Retiro – Tigre</title>
+  <meta name="description" content="Horarios del ramal Retiro – Tigre: primer y último tren según día de la semana." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <style>
+    body { background: #f6f9fc; }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #cdd8e3;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      padding: 10px 18px;
+      font-size: .875rem; font-weight: 500;
+      color: #666; font-family: 'Inter', sans-serif;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color .15s, border-color .15s;
+    }
+    .tab-btn:hover { color: #1a73c8; }
+    .tab-btn.active {
+      color: #1a73c8;
+      border-bottom-color: #1a73c8;
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .dir-label {
+      font-size: .78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: #555; margin: 0 0 .75rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dir-label::before {
+      content: ''; display: inline-block;
+      width: 26px; height: 3px; border-radius: 2px;
+      background: #1a73c8;
+    }
+    .dir-label.vuelta::before { background: #d06010; }
+    .dir-label.vuelta { margin-top: 2.5rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    thead tr { background: #1a73c8; }
+    thead th {
+      color: #fff; padding: 9px 14px;
+      font-weight: 600; font-size: .8rem;
+      text-align: left; letter-spacing: .02em;
+    }
+    thead th:first-child { border-radius: 6px 0 0 0; }
+    thead th:last-child  { border-radius: 0 6px 0 0; }
+    tbody tr:nth-child(even) { background: #f0f6fd; }
+    tbody tr:hover { background: #daeaf8; }
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #e3edf5;
+      color: #333;
+    }
+
+    .table-note {
+      font-size: .8rem; color: #888; margin-top: .75rem;
+      padding: .55rem .9rem;
+      background: #fffbee;
+      border-left: 3px solid #f5a623;
+      border-radius: 0 4px 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <nav role="navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M5 16.5A1.5 1.5 0 006.5 18h11a1.5 1.5 0 001.5-1.5V7a3 3 0 00-3-3H8a3 3 0 00-3 3v9.5zm2-9A1 1 0 018 6.5h8a1 1 0 011 1V13H7V7.5zm-1 7.5h12v1H6V15zm1.5 3a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      Tren Mitre
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="horarios.html" class="active" aria-current="page">Horarios</a>
+      <a href="tarifas.html">Tarifas</a>
+    </div>
+  </div>
+</nav>
+
+  <main id="main" class="page-content">
+  <div class="container">
+
+    <div class="section-header">
+      <h1>Horarios</h1>
+      <p>Primer y último tren según el tipo de día</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="mostrarPanel('lv', this)">Lunes a Viernes</button>
+      <button class="tab-btn"        onclick="mostrarPanel('sdf', this)">Sábados, Domingos y Feriados</button>
+    </div>
+
+    <!-- LUNES A VIERNES -->
+    <div class="tab-panel active" id="panel-lv">
+
+      <div class="dir-label">Hacia Tigre</div>
+      <div class="table-responsive">
+      <table>
+        <thead><tr>
+          <th>Recorrido</th>
+          <th>Primer tren</th>
+          <th>Último tren</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Victoria – Tigre</td><td>6:15</td><td>22:22</td></tr>
+          <tr><td>Retiro – Tigre</td><td>6:55</td><td>21:32</td></tr>
+          <tr><td>Retiro – Victoria</td><td>6:55</td><td>22:07</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="dir-label vuelta">Hacia Retiro</div>
+      <div class="table-responsive">
+      <table>
+        <thead><tr>
+          <th>Recorrido</th>
+          <th>Primer tren</th>
+          <th>Último tren</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Victoria – Retiro</td><td>6:11</td><td>21:09</td></tr>
+          <tr><td>Tigre – Retiro</td><td>6:40</td><td>20:53</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p class="table-note">⚠ Horarios orientativos. Verificá en <strong>argentina.gob.ar/transporte</strong></p>
+    </div>
+
+    <!-- SÁBADOS / DOMINGOS / FERIADOS -->
+    <div class="tab-panel" id="panel-sdf">
+
+      <div class="dir-label">Hacia Tigre</div>
+      <div class="table-responsive">
+      <table>
+        <thead><tr>
+          <th>Recorrido</th>
+          <th>Primer tren</th>
+          <th>Último tren</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Victoria – Tigre</td><td>7:15</td><td>22:20</td></tr>
+          <tr><td>Retiro – Tigre</td><td>7:40</td><td>21:30</td></tr>
+          <tr><td>Retiro – Victoria</td><td>7:40</td><td>22:09</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="dir-label vuelta">Hacia Retiro</div>
+      <div class="table-responsive">
+      <table>
+        <thead><tr>
+          <th>Recorrido</th>
+          <th>Primer tren</th>
+          <th>Último tren</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Victoria – Retiro</td><td>7:06</td><td>21:13</td></tr>
+          <tr><td>Tigre – Retiro</td><td>7:40</td><td>20:57</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p class="table-note">⚠ Horarios orientativos. Verificá en <strong>argentina.gob.ar/transporte</strong></p>
+    </div>
+
+    </div>
+    </main>
+
+    <button class="back-to-top" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+    </button>
+
+    <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>Trenes Argentinos</h3>
+      <p>© <span id="year"></span> Trenes Argentinos - Ministerio de Transporte. Trabajando para conectar el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <ul>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="horarios.html">Horario</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociales</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Asistencia</h4>
+      <p><span class="phone">0800-222-TREN</span></p>
+      <p class="assist-note">Lunes a Viernes 05:00 a 01:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var btt = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', function(){ if (window.scrollY > 300) btt.classList.add('show'); else btt.classList.remove('show'); });
+  btt.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+
+<script>
+  // Muestra el panel seleccionado y marca el botón como activo
+  function mostrarPanel(id, boton) {
+    // Oculta todos los paneles
+    var paneles = document.querySelectorAll('.tab-panel');
+    for (var i = 0; i < paneles.length; i++) {
+      paneles[i].classList.remove('active');
+    }
+    // Quita la clase activa de todos los botones
+    var botones = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < botones.length; i++) {
+      botones[i].classList.remove('active');
+    }
+    // Muestra el panel que corresponde al id
+    var panel = document.getElementById('panel-' + id);
+    if (panel) panel.classList.add('active');
+    // Marca el botón que se clickeó
+    if (boton) boton.classList.add('active');
+  }
+  
+</script>
+</body>
+</html>

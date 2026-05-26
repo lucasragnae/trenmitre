@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa | Ramal Retiro – Tigre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    body { background: #fff; }
+
+    .mapa-header {
+      padding: 1.5rem 2rem .75rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .mapa-header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a2a3a;
+      margin-bottom: .3rem;
+    }
+    .mapa-header p {
+      font-size: .875rem;
+      color: #666;
+    }
+
+    .mapa-toolbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: .5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mapa-toolbar span {
+      font-size: .82rem;
+      color: #999;
+    }
+    .toolbar-btns {
+      display: flex;
+      gap: .5rem;
+    }
+    .toolbar-btn {
+      background: #fff;
+      border: 1px solid #cdd8e3;
+      border-radius: 5px;
+      padding: 5px 14px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: #444;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background .15s, border-color .15s;
+    }
+    .toolbar-btn:hover {
+      background: #f0f6fd;
+      border-color: #1a73c8;
+      color: #1a73c8;
+    }
+
+    #map {
+      width: 100%;
+      height: 620px;
+    }
+
+
+
+    /* Popup personalizado */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12) !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    .popup-content {
+      padding: 2px 4px;
+    }
+    .popup-name {
+      font-size: .9rem;
+      font-weight: 700;
+      color: #1a2a3a;
+      margin-bottom: 4px;
+    }
+    .popup-detail {
+      font-size: .78rem;
+      color: #666;
+      line-height: 1.5;
+    }
+    .popup-terminal {
+      display: inline-block;
+      background: #fde5d0;
+      color: #a03500;
+      font-size: .68rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 3px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .mapa-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      #map { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M5 16.5A1.5 1.5 0 006.5 18h11a1.5 1.5 0 001.5-1.5V7a3 3 0 00-3-3H8a3 3 0 00-3 3v9.5zm2-9A1 1 0 018 6.5h8a1 1 0 011 1V13H7V7.5zm-1 7.5h12v1H6V15zm1.5 3a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      Tren Mitre
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="mapa.html" class="active">Mapa</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="tarifas.html">Tarifas</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-content">
+
+  <div class="mapa-header">
+    <h1>Mapa de estaciones — Ramal Retiro – Tigre</h1>
+    <p>Recorrido Retiro → Tigre · 18 estaciones · Servicio eléctrico</p>
+  </div>
+
+  <div class="mapa-toolbar">
+    <span>Hacé clic en una estación para ver detalles</span>
+    <div class="toolbar-btns">
+      <button class="toolbar-btn" onclick="centrarMapa()">Centrar</button>
+      <button class="toolbar-btn" onclick="verRecorrido()">Ver recorrido completo</button>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+
+
+</div>
+
+    <button class="back-to-top" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+    </button>
+
+    <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>Trenes Argentinos</h3>
+      <p>© <span id="year"></span> Trenes Argentinos - Ministerio de Transporte. Trabajando para conectar el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <ul>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="horarios.html">Horario</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociales</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Asistencia</h4>
+      <p><span class="phone">0800-222-TREN</span></p>
+      <p class="assist-note">Lunes a Viernes 05:00 a 01:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const estaciones = [
+    { nombre: "Retiro",             lat: -34.5924, lng: -58.3742, terminal: true,  partido: "CABA" },
+    { nombre: "Palermo",            lat: -34.5834, lng: -58.4087, partido: "CABA" },
+    { nombre: "Belgrano C",         lat: -34.5659, lng: -58.4527, partido: "CABA" },
+    { nombre: "Núñez",              lat: -34.5453, lng: -58.4668, partido: "CABA" },
+    { nombre: "Rivadavia",          lat: -34.5321, lng: -58.4795, partido: "Vicente López" },
+    { nombre: "Mitre",              lat: -34.5247, lng: -58.4836, partido: "Vicente López" },
+    { nombre: "Bartolomé Mitre",    lat: -34.5179, lng: -58.4873, partido: "Vicente López" },
+    { nombre: "Florida",            lat: -34.5112, lng: -58.4912, partido: "Vicente López" },
+    { nombre: "Munro",              lat: -34.5043, lng: -58.4951, partido: "Vicente López" },
+    { nombre: "Boulogne Sur Mer",   lat: -34.4973, lng: -58.4992, partido: "San Isidro" },
+    { nombre: "Maipú",              lat: -34.4898, lng: -58.5038, partido: "San Isidro" },
+    { nombre: "Olivos",             lat: -34.5027, lng: -58.4897, partido: "Vicente López" },
+    { nombre: "Victoria",           lat: -34.4568, lng: -58.5297, partido: "San Fernando" },
+    { nombre: "San Isidro",         lat: -34.4713, lng: -58.5134, partido: "San Isidro" },
+    { nombre: "Béccar",             lat: -34.4612, lng: -58.5231, partido: "San Isidro" },
+    { nombre: "San Fernando",       lat: -34.4426, lng: -58.5579, partido: "San Fernando" },
+    { nombre: "Carupá",             lat: -34.4235, lng: -58.5723, partido: "Tigre" },
+    { nombre: "Tigre",              lat: -34.4261, lng: -58.5796, terminal: true,  partido: "Tigre" },
+  ];
+
+  const CENTRO = [-34.500, -58.490];
+  const ZOOM   = 10;
+
+  const map = L.map('map', { zoomControl: true }).setView(CENTRO, ZOOM);
+  map.whenReady(function() { setTimeout(function() { map.invalidateSize(); }, 100); });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  const latlngs = estaciones.map(e => [e.lat, e.lng]);
+  const polyline = L.polyline(latlngs, {
+    color: '#1a73c8',
+    weight: 4,
+    opacity: .9
+  }).addTo(map);
+
+  estaciones.forEach((est, i) => {
+    const isTerminal = est.terminal === true;
+    const color = isTerminal ? '#d06010' : '#1a4c8a';
+    const radio = isTerminal ? 9 : 6;
+
+    const marker = L.circleMarker([est.lat, est.lng], {
+      radius: radio,
+      fillColor: color,
+      color: '#ffffff',
+      weight: 2.5,
+      fillOpacity: 1,
+      className: 'est-marker'
+    }).addTo(map);
+
+    const popupHTML = `
+      <div class="popup-content">
+        <div class="popup-name">${est.nombre}</div>
+        <div class="popup-detail">
+          Partido: ${est.partido}<br>
+          Estación N° ${i + 1} de ${estaciones.length}
+        </div>
+        ${isTerminal ? '<div class="popup-terminal">Terminal</div>' : ''}
+      </div>`;
+
+    marker.bindPopup(popupHTML, { maxWidth: 200 });
+
+    marker.on('mouseover', function () {
+      this.setStyle({ radius: radio + 3 });
+      this.openPopup();
+    });
+    marker.on('mouseout', function () {
+      this.setStyle({ radius: radio });
+    });
+    marker.on('click', function () {
+      this.openPopup();
+    });
+  });
+
+  function centrarMapa() {
+    map.setView(CENTRO, ZOOM);
+  }
+
+  function verRecorrido() {
+    map.fitBounds(polyline.getBounds(), { padding: [40, 40] });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var btt = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) btt.classList.add('show'); else btt.classList.remove('show');
+  });
+  btt.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

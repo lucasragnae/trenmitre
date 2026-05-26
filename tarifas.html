@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarifas | Ramal Retiro – Tigre</title>
+  <meta name="description" content="Tarifas vigentes del ramal Retiro – Tigre y enlaces para consultar tarifas oficiales y recargar SUBE." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <style>
+    body { background: #fff; }
+
+    .tarifas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .tarifa-card {
+      border: 1px solid #dce8f5; border-radius: 10px;
+      padding: 1.4rem 1.1rem; text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .tarifa-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(26,115,200,.12);
+    }
+    .tarifa-card.main {
+      background: #1a73c8;
+      border-color: #1a73c8; color: #fff;
+    }
+    .t-name {
+      font-size: .73rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .06em;
+      color: #888; margin-bottom: .65rem;
+    }
+    .tarifa-card.main .t-name { color: rgba(255,255,255,.72); }
+    .t-price {
+      font-size: 2.5rem; font-weight: 700;
+      color: #1a73c8; line-height: 1;
+    }
+    .tarifa-card.main .t-price { color: #fff; }
+    .t-price sup { font-size: 1rem; vertical-align: super; }
+    .t-desc { font-size: .78rem; color: #666; margin-top: .5rem; line-height: 1.45; }
+    .tarifa-card.main .t-desc { color: rgba(255,255,255,.72); }
+
+    .aviso {
+      background: #eef5fc; border: 1px solid #c0d8ef;
+      border-radius: 8px; padding: 1rem 1.25rem;
+      font-size: .875rem; color: #2a4060;
+      line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .aviso strong { color: #1a2a3a; }
+
+    .btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <nav role="navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M5 16.5A1.5 1.5 0 006.5 18h11a1.5 1.5 0 001.5-1.5V7a3 3 0 00-3-3H8a3 3 0 00-3 3v9.5zm2-9A1 1 0 018 6.5h8a1 1 0 011 1V13H7V7.5zm-1 7.5h12v1H6V15zm1.5 3a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      Tren Mitre
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="tarifas.html" class="active" aria-current="page">Tarifas</a>
+    </div>
+  </div>
+</nav>
+
+  <main id="main" class="page-content">
+  <div class="container">
+    <div class="section-header">
+      <h1>Tarifas</h1>
+      <p>Valores vigentes · Medio de pago: SUBE</p>
+    </div>
+
+    <div class="tarifas-grid">
+      <div class="tarifa-card main">
+        <div class="t-name">Tarifa general</div>
+        <div class="t-price"><sup>$</sup>500</div>
+        <div class="t-desc">Por sección recorrida. El valor puede variar según origen y destino.</div>
+      </div>
+      <div class="tarifa-card">
+        <div class="t-name">Jubilados / Pensionados</div>
+        <div class="t-price" style="color:#1a2a3a;"><sup style="font-size:.9rem">$</sup>0</div>
+        <div class="t-desc">Gratuito con SUBE registrada vinculada a haberes previsionales.</div>
+      </div>
+      <div class="tarifa-card">
+        <div class="t-name">Discapacidad</div>
+        <div class="t-price" style="color:#1a2a3a;"><sup style="font-size:.9rem">$</sup>0</div>
+        <div class="t-desc">Gratuito con SUBE registrada y certificado de discapacidad vigente.</div>
+      </div>
+      <div class="tarifa-card">
+        <div class="t-name">Menores de 4 años</div>
+        <div class="t-price" style="color:#1a2a3a;"><sup style="font-size:.9rem">$</sup>0</div>
+        <div class="t-desc">Gratuito acompañado de un adulto con SUBE registrada.</div>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <strong>Medio de pago:</strong> únicamente con tarjeta <strong>SUBE</strong>. Se descuenta al salir por el molinete en la estación de destino. Asegurate de tener saldo suficiente antes de abordar. Las tarifas pueden actualizarse periódicamente.
+    </div>
+
+    <div class="btns">
+      <a class="btn btn-primary" href="https://www.trenmitre.com.ar/img/tarifas-retiro-tigre-tren-mitre.pdf" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+        Ver tarifas oficiales
+      </a>
+      <a class="btn btn-outline" href="https://www.argentina.gob.ar/sube" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+        Recargar SUBE
+      </a>
+    </div>
+  </div>
+  </main>
+
+  <button class="back-to-top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+  </button>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>Trenes Argentinos</h3>
+      <p>© <span id="year"></span> Trenes Argentinos - Ministerio de Transporte. Trabajando para conectar el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <ul>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="horarios.html">Horario</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociales</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Asistencia</h4>
+      <p><span class="phone">0800-222-TREN</span></p>
+      <p class="assist-note">Lunes a Viernes 05:00 a 01:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var btt = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', function(){ if (window.scrollY > 300) btt.classList.add('show'); else btt.classList.remove('show'); });
+  btt.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+
+</body>
+</html>

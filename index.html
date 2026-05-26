@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Ramal Retiro – Tigre</title>
+  <meta name="description" content="Información del ramal Retiro – Tigre: horarios, tarifas, mapa e historia del servicio ferroviario." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <style>
+    body { background: #111; }
+
+    .hero {
+      height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── Lado izquierdo: texto ── */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 3rem 3.5rem 4rem;
+      background: #111;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1a73c8; color: #fff;
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 3px;
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title span { color: #5bc0f5; }
+    .hero-desc {
+      font-size: .975rem; font-weight: 300;
+      color: rgba(255,255,255,.72);
+      line-height: 1.75;
+      max-width: 420px;
+    }
+
+    /* ── Lado derecho: imagen ── */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 40vh;
+      }
+      .hero-left { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <nav role="navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M5 16.5A1.5 1.5 0 006.5 18h11a1.5 1.5 0 001.5-1.5V7a3 3 0 00-3-3H8a3 3 0 00-3 3v9.5zm2-9A1 1 0 018 6.5h8a1 1 0 011 1V13H7V7.5zm-1 7.5h12v1H6V15zm1.5 3a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      Tren Mitre
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active" aria-current="page">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="tarifas.html">Tarifas</a>
+    </div>
+  </div>
+</nav>
+
+  <main id="main" class="page-content">
+  <div class="hero">
+
+    <!-- TEXTO -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C5.2 0 3 2.2 3 5c0 4.4 5 11 5 11s5-6.6 5-11c0-2.8-2.2-5-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z"/></svg>
+        Ramal urbano · Tren Mitre
+      </div>
+      <h1 class="hero-title">Retiro<br><span>– Tigre</span></h1>
+      <p class="hero-desc">
+        El ramal que conecta el corazón de Buenos Aires con la costa del río Tigre,
+        atravesando la zona norte del conurbano bonaerense durante más de 160 años.
+      </p>
+    </div>
+
+    <!-- IMAGEN -->
+    <div class="hero-right">
+      <img src="tren tigre.jpg" alt="Tren del ramal retiro tigre llegando a estación tigre">
+    </div>
+
+    </div>
+    </main>
+
+    <button class="back-to-top" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+    </button>
+
+    <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>Trenes Argentinos</h3>
+      <p>© <span id="year"></span> Trenes Argentinos - Ministerio de Transporte. Trabajando para conectar el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <ul>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="horarios.html">Horario</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociales</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Asistencia</h4>
+      <p><span class="phone">0800-222-TREN</span></p>
+      <p class="assist-note">Lunes a Viernes 05:00 a 01:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // año dinámico en el footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // back-to-top
+  var btt = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 300) btt.classList.add('show'); else btt.classList.remove('show');
+  });
+  btt.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+
+</body>
+</html>
